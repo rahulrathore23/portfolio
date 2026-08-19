@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Singh — Spec Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0D3B66;
+    --blue-dark:#072744;
+    --blue-mid:#123C63;
+    --cyan-line:#8ECAE6;
+    --cyan-dim:rgba(142,202,230,0.28);
+    --cyan-faint:rgba(142,202,230,0.12);
+    --paper:#EDF6F9;
+    --paper-dim:rgba(237,246,249,0.62);
+    --amber:#E8A33D;
+    --red-stamp:#D2545E;
+    --radius:2px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--blue-deep);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .mono, .eyebrow, .tag, .legend-key, .stamp, .titleblock, .ruler-label{
+    font-family:'Space Mono', monospace;
+  }
+
+  a{ color:var(--cyan-line); }
+  a:focus-visible, button:focus-visible, .stamp:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  ::selection{ background:var(--amber); color:var(--blue-dark); }
+
+  .blueprint-grid{
+    background-image:
+      linear-gradient(var(--cyan-faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cyan-faint) 1px, transparent 1px),
+      linear-gradient(var(--cyan-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cyan-dim) 1px, transparent 1px);
+    background-size:20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  }
+
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- corner registration marks ---------- */
+  .reg-mark{ position:absolute; width:22px; height:22px; opacity:0.55; }
+  .reg-mark::before, .reg-mark::after{ content:""; position:absolute; background:var(--cyan-line); }
+  .reg-mark::before{ width:100%; height:1px; top:50%; }
+  .reg-mark::after{ height:100%; width:1px; left:50%; }
+  .reg-tl{ top:18px; left:18px; }
+  .reg-tr{ top:18px; right:18px; }
+  .reg-bl{ bottom:18px; left:18px; }
+  .reg-br{ bottom:18px; right:18px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 56px;
+    border-bottom:1px dashed var(--cyan-dim);
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.18em;
+    color:var(--amber);
+    border:1px solid var(--amber);
+    padding:4px 10px;
+    border-radius:var(--radius);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:1.02;
+    letter-spacing:.01em;
+    margin:0 0 14px;
+    text-transform:uppercase;
+  }
+  .hero .subhead{
+    font-size:clamp(14px, 2vw, 17px);
+    color:var(--paper-dim);
+    max-width:560px;
+    margin:0 0 40px;
+  }
+  .hero .subhead .mono{ color:var(--cyan-line); }
+
+  .callout-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px dashed var(--cyan-dim);
+  }
+  .callout{
+    flex:1 1 200px;
+    padding:16px 20px;
+    border-right:1px dashed var(--cyan-dim);
+  }
+  .callout:last-child{ border-right:none; }
+  .callout .k{ font-size:11px; letter-spacing:.14em; color:var(--cyan-line); display:block; margin-bottom:6px; }
+  .callout .v{ font-size:14px; color:var(--paper); word-break:break-word; }
+  .callout a{ text-decoration:none; }
+  .callout a:hover{ text-decoration:underline; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:64px 0; border-bottom:1px dashed var(--cyan-dim); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:34px; }
+  .sec-num{ font-size:13px; color:var(--amber); }
+  .sec-title{ font-size:clamp(22px,3.4vw,30px); text-transform:uppercase; letter-spacing:.03em; margin:0; }
+  .sec-rule{ flex:1; height:1px; background:var(--cyan-dim); }
+  .sec-note{ color:var(--paper-dim); max-width:620px; margin:-18px 0 34px; font-size:15px; }
+
+  /* ---------- OBJECTIVE ---------- */
+  .objective p{ font-size:17px; max-width:680px; color:var(--paper-dim); }
+  .objective p .mono{ color:var(--paper); }
+
+  /* ---------- RULER / EDUCATION ---------- */
+  .ruler{ position:relative; padding-top:10px; }
+  .ruler-line{ position:relative; height:2px; background:var(--cyan-line); margin:0 4px 0; }
+  .ruler-points{ display:flex; justify-content:space-between; }
+  .ruler-point{ flex:1; position:relative; padding-top:22px; }
+  .ruler-point::before{
+    content:""; position:absolute; top:-11px; left:0; width:1px; height:22px; background:var(--cyan-line);
+  }
+  .ruler-point .ruler-label{ font-size:12px; color:var(--amber); margin-bottom:4px; display:block; }
+  .ruler-point h3{ font-size:16px; margin:0 0 6px; text-transform:none; letter-spacing:0; }
+  .ruler-point .place{ font-size:13.5px; color:var(--paper-dim); }
+
+  /* ---------- SKILLS LEGEND ---------- */
+  .legend{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--cyan-dim); }
+  .legend-col{ padding:22px 24px; border-right:1px dashed var(--cyan-dim); }
+  .legend-col:last-child{ border-right:none; }
+  .legend-key{ font-size:12px; letter-spacing:.12em; color:var(--amber); display:block; margin-bottom:14px; }
+  .legend-list{ list-style:none; margin:0; padding:0; }
+  .legend-list li{ font-size:14px; padding:6px 0; border-top:1px dashed var(--cyan-faint); display:flex; gap:10px; align-items:baseline; }
+  .legend-list li:first-child{ border-top:none; }
+  .legend-list li::before{ content:"▫"; color:var(--cyan-line); font-size:11px; }
+
+  /* ---------- PROJECTS / SCHEMATICS ---------- */
+  .schematic{
+    border:1px solid var(--cyan-dim);
+    margin-bottom:28px;
+  }
+  .schematic:last-child{ margin-bottom:0; }
+  .schem-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 20px;
+    border-bottom:1px dashed var(--cyan-dim);
+    background:var(--cyan-faint);
+  }
+  .schem-head .dwg{ font-size:12px; letter-spacing:.1em; color:var(--amber); }
+  .schem-head h3{ font-size:19px; margin:0; text-transform:uppercase; letter-spacing:.02em; }
+  .schem-body{ padding:26px 20px; display:grid; grid-template-columns:1.1fr 1fr; gap:28px; }
+  .schem-stack{ font-size:13px; color:var(--cyan-line); margin:0 0 16px; }
+  .schem-desc{ color:var(--paper-dim); font-size:14.5px; margin:0; }
+  .parts-list{ list-style:none; margin:0; padding:0; }
+  .parts-list li{
+    display:flex; gap:12px; font-size:14px; padding:9px 0; border-top:1px dashed var(--cyan-faint);
+  }
+  .parts-list li:first-child{ border-top:none; }
+  .parts-list .pn{ color:var(--amber); flex:0 0 22px; }
+
+  /* ---------- CERTIFICATIONS TABLE ---------- */
+  .cert-log{ width:100%; border-collapse:collapse; }
+  .cert-log th{
+    text-align:left; font-size:11px; letter-spacing:.12em; color:var(--amber);
+    padding:0 0 12px; border-bottom:1px solid var(--cyan-dim); font-weight:400;
+  }
+  .cert-log td{
+    padding:14px 0; border-bottom:1px dashed var(--cyan-faint); font-size:14.5px; vertical-align:top;
+  }
+  .cert-log td.idx{ color:var(--cyan-line); width:40px; }
+  .cert-log td.src{ color:var(--paper-dim); text-align:right; }
+
+  /* ---------- ACHIEVEMENT STAMPS ---------- */
+  .stamps{ display:flex; flex-wrap:wrap; gap:34px; justify-content:flex-start; padding-top:10px; }
+  .stamp{
+    width:150px; height:150px; border-radius:50%;
+    border:3px double var(--red-stamp);
+    color:var(--red-stamp);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+    padding:14px;
+    transform:rotate(-8deg);
+    position:relative;
+    opacity:.92;
+  }
+  .stamp:nth-child(2){ transform:rotate(6deg); }
+  .stamp:nth-child(3){ transform:rotate(-3deg); }
+  .stamp::before{
+    content:""; position:absolute; inset:8px; border:1px solid var(--red-stamp); border-radius:50%; opacity:.6;
+  }
+
+  /* ---------- TITLE BLOCK / FOOTER ---------- */
+  footer{ padding:50px 0 70px; }
+  .titleblock{
+    border:1px solid var(--cyan-line);
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .tb-cell{ padding:14px 18px; border-right:1px dashed var(--cyan-dim); border-bottom:1px dashed var(--cyan-dim); }
+  .tb-cell:nth-child(4n){ border-right:none; }
+  .tb-k{ display:block; font-size:10.5px; letter-spacing:.12em; color:var(--amber); margin-bottom:6px; }
+  .tb-v{ font-size:13.5px; }
+  .footer-note{ text-align:center; color:var(--paper-dim); font-size:12.5px; margin-top:20px; letter-spacing:.03em; }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 760px){
+    .schem-body{ grid-template-columns:1fr; }
+    .legend{ grid-template-columns:1fr; }
+    .legend-col{ border-right:none; border-bottom:1px dashed var(--cyan-dim); }
+    .legend-col:last-child{ border-bottom:none; }
+    .titleblock{ grid-template-columns:repeat(2,1fr); }
+    .tb-cell:nth-child(4n){ border-right:1px dashed var(--cyan-dim); }
+    .tb-cell:nth-child(2n){ border-right:none; }
+    .ruler-points{ flex-direction:column; gap:22px; }
+    .ruler-point::before{ display:none; }
+    .ruler-line{ display:none; }
+    .stamps{ justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero blueprint-grid">
+    <span class="reg-mark reg-tl" aria-hidden="true"></span>
+    <span class="reg-mark reg-tr" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="eyebrow reveal in">DRAWING NO. RS&#8209;2026&nbsp;&nbsp;·&nbsp;&nbsp;REV A</span>
+      <h1>Rahul Singh</h1>
+      <p class="subhead">Computer Science Engineering student who ships things that run.
+        Working spec &mdash; <span class="mono">C++ / Java / SQL</span>, GUI systems, and
+        applications built on solid OOP foundations.</p>
+    </div>
+    <div class="wrap">
+      <div class="callout-bar">
+        <div class="callout">
+          <span class="k">TEL</span>
+          <span class="v"><a href="tel:+919216848921">+91 92168 48921</a></span>
+        </div>
+        <div class="callout">
+          <span class="k">MAIL</span>
+          <span class="v"><a href="mailto:rahulsinghrathore2305@gmail.com">rahulsinghrathore2305@gmail.com</a></span>
+        </div>
+        <div class="callout">
+          <span class="k">PROFILE</span>
+          <span class="v">LinkedIn — Rahul Singh</span>
+        </div>
+        <div class="callout">
+          <span class="k">STATUS</span>
+          <span class="v">B.E. CSE, Chandigarh University &mdash; in progress</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ================= OBJECTIVE ================= -->
+    <section class="objective reveal">
+      <div class="sec-head"><span class="sec-num">00</span><h2 class="sec-title">Objective</h2><span class="sec-rule"></span></div>
+      <p><span class="mono">Purpose of this document:</span> outline of a Computer Science Engineering
+      student focused on developing practical applications from core programming principles &mdash;
+      software development, problem solving, and building efficient, working systems.</p>
+    </section>
+
+    <!-- ================= EDUCATION (RULER) ================= -->
+    <section class="reveal">
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Education Timeline</h2><span class="sec-rule"></span></div>
+      <div class="ruler">
+        <div class="ruler-line" aria-hidden="true"></div>
+        <div class="ruler-points">
+          <div class="ruler-point">
+            <span class="ruler-label">2020 &ndash; 2021</span>
+            <h3>Matriculation, CBSE</h3>
+            <div class="place">Kendriya Vidyalaya, Churu, Rajasthan</div>
+          </div>
+          <div class="ruler-point">
+            <span class="ruler-label">2022 &ndash; 2023</span>
+            <h3>Intermediate, CBSE</h3>
+            <div class="place">Kendriya Vidyalaya, Churu, Rajasthan</div>
+          </div>
+          <div class="ruler-point">
+            <span class="ruler-label">2023 &ndash; Present</span>
+            <h3>B.E., Computer Science Engineering</h3>
+            <div class="place">Chandigarh University, Gharuan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS (LEGEND) ================= -->
+    <section class="reveal">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Component Legend</h2><span class="sec-rule"></span></div>
+      <div class="legend">
+        <div class="legend-col">
+          <span class="legend-key">LANGUAGES</span>
+          <ul class="legend-list">
+            <li>C++</li>
+            <li>Java</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+        <div class="legend-col">
+          <span class="legend-key">SOFTWARE DEVELOPMENT</span>
+          <ul class="legend-list">
+            <li>GUI Development</li>
+            <li>Java Swing</li>
+          </ul>
+        </div>
+        <div class="legend-col">
+          <span class="legend-key">SOFT SKILLS</span>
+          <ul class="legend-list">
+            <li>Team Leadership</li>
+            <li>Management &amp; Coordination</li>
+            <li>Decision Making</li>
+            <li>Communication</li>
+            <li>Creativity</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS (SCHEMATICS) ================= -->
+    <section class="reveal">
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Build Schematics</h2><span class="sec-rule"></span></div>
+      <p class="sec-note">Two assemblies, each built twice &mdash; once in Java for the interface, once in C++ for the core logic.</p>
+
+      <div class="schematic">
+        <div class="schem-head">
+          <span class="dwg">DWG NO. 01</span>
+          <h3>Typing Speed Game</h3>
+          <span class="dwg">SCALE NTS</span>
+        </div>
+        <div class="schem-body">
+          <div>
+            <p class="schem-stack">STACK &mdash; Java Swing (GUI) · C++ (logic)</p>
+            <p class="schem-desc">A desktop typing test with a live timer, an accuracy engine that
+              scores keystrokes against the target passage, and an interface built for quick,
+              repeatable runs.</p>
+          </div>
+          <ul class="parts-list">
+            <li><span class="pn">01</span> GUI layer built with Java Swing</li>
+            <li><span class="pn">02</span> Real-time timer module for gameplay</li>
+            <li><span class="pn">03</span> Scoring &amp; accuracy calculation engine</li>
+            <li><span class="pn">04</span> Interactive, user-friendly interface</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="schematic">
+        <div class="schem-head">
+          <span class="dwg">DWG NO. 02</span>
+          <h3>Cab Booking System</h3>
+          <span class="dwg">SCALE NTS</span>
+        </div>
+        <div class="schem-body">
+          <div>
+            <p class="schem-stack">STACK &mdash; Java · C++ · OOP · Strategy Pattern</p>
+            <p class="schem-desc">A booking engine built on four OOP pillars, with a Strategy
+              pattern driving swappable payment methods instead of hard-coded branching logic.</p>
+          </div>
+          <ul class="parts-list">
+            <li><span class="pn">01</span> Core OOP: Encapsulation, Inheritance, Polymorphism, Abstraction</li>
+            <li><span class="pn">02</span> Strategy Design Pattern for payment handling</li>
+            <li><span class="pn">03</span> Cash &amp; Credit Card payment support</li>
+            <li><span class="pn">04</span> Parallel implementation in Java and C++</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS (LOG) ================= -->
+    <section class="reveal">
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Certification Log</h2><span class="sec-rule"></span></div>
+      <table class="cert-log">
+        <thead>
+          <tr><th>No.</th><th>Certification</th><th>Issued by</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="idx">01</td><td>Universal Human Values &amp; Ethics</td><td class="src">Chandigarh University</td></tr>
+          <tr><td class="idx">02</td><td>Time Management</td><td class="src">&mdash;</td></tr>
+          <tr><td class="idx">03</td><td>Introduction to Machine Learning</td><td class="src">NPTEL</td></tr>
+          <tr><td class="idx">04</td><td>Blockchain</td><td class="src">NPTEL</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS (STAMPS) ================= -->
+    <section class="reveal">
+      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Approvals &amp; Marks</h2><span class="sec-rule"></span></div>
+      <div class="stamps">
+        <div class="stamp">CCA Captain — School</div>
+        <div class="stamp">Mimicry Competition — Participant</div>
+        <div class="stamp">1st Place, Kabaddi — School Level</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= TITLE BLOCK FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="titleblock">
+        <div class="tb-cell"><span class="tb-k">TITLE</span><span class="tb-v">Rahul Singh &mdash; Portfolio</span></div>
+        <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">RS&#8209;2026</span></div>
+        <div class="tb-cell"><span class="tb-k">SCALE</span><span class="tb-v">NTS</span></div>
+        <div class="tb-cell"><span class="tb-k">SHEET</span><span class="tb-v">1 OF 1</span></div>
+        <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">R. Singh</span></div>
+        <div class="tb-cell"><span class="tb-k">CHECKED</span><span class="tb-v">In review</span></div>
+        <div class="tb-cell"><span class="tb-k">DATE</span><span class="tb-v">2026</span></div>
+        <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">A</span></div>
+      </div>
+      <p class="footer-note">Built from source resume &mdash; contact for latest revision.</p>
+    </div>
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
